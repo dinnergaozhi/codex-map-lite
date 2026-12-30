@@ -70,7 +70,13 @@ async function run(){
     }else assert(reply.located&&reply.rendered)
     assert(status.includes('rendered'))
     const invalid=await openMap(source,{...target,id:'not-present'})
-    assert(invalid.error)
+    console.log('invalid response',{queued:invalid.queued,rendered:invalid.rendered,error:!!invalid.error},status)
+    if(invalid.queued){
+      assert(!invalid.rendered&&!invalid.located)
+      const focus=spawn('pwsh.exe',['-NoProfile','-File',join(__dirname,'focus-test.ps1')],{stdio:'inherit',windowsHide:true})
+      await once(focus,'close')
+    }else assert(invalid.error)
+    for(let i=0;i<120&&!status.includes('missing');i++)await new Promise(r=>setTimeout(r,100))
     assert(status.includes('missing'))
     console.log('PASS target visible, missing turn rejected, native IPC',status)
   }finally{

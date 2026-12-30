@@ -24,7 +24,7 @@ async function test(){
     proc.stdin.end(Buffer.from(JSON.stringify(input)).toString('base64')+'\n')
     const [code]=await require('node:events').once(proc,'close')
     console.log('native verification',code,'turn count',s.turns.length)
-    process.exitCode=code||0
+    process.exitCode=code??1
   }finally{api.close()}
 }
 test().catch(e=>{console.error(e.name,e.code);process.exitCode=1})

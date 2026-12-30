@@ -1,0 +1,25 @@
+name: Rehearse candidate locally on runner
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - shell: pwsh
+        run: |
+          Set-Content dist/codex-map-lite-1.0.0/stale.txt stale
+          npm run build
+          if ($LASTEXITCODE -or (Test-Path dist/codex-map-lite-1.0.0/stale.txt)) {throw 'Clean build failed'}
+      - run: npm run regression
+      - run: Get-FileHash dist/*-dev.zip

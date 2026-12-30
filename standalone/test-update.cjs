@@ -38,6 +38,8 @@ async function run(){
     return
   }
   const feed=JSON.parse(fs.readFileSync(path.join(out,'../latest.json')))
+  assert.equal(feed.version,version)
+  assert.equal(require(path.join(out,'publisher.json')).n,require('./publisher-public.json').n)
   const dir=fs.mkdtempSync(path.resolve(__dirname,'../.test-output/update-'))
   process.env.CODEX_MAP_UPDATE_SOURCE=dir
   const write=value=>fs.writeFileSync(path.join(dir,'latest.json'),JSON.stringify(value))

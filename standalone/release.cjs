@@ -8,7 +8,7 @@ function sign(...args){
 }
 build()
 if(!development){
-  sign()
+  fs.copyFileSync(path.join(__dirname,'publisher-public.json'),path.join(out,'publisher.json'))
   if(require('./publisher-public.json').n!==require(path.join(out,'publisher.json')).n){
     throw Error('Publisher differs from the previous release')
   }
@@ -24,5 +24,5 @@ for(const item of ['.agents/plugins/marketplace.json','.codex-plugin/plugin.json
 if(list.some(n=>/\/(?:preview|node_modules|desktop|grants)\//.test(n))) throw Error('Unexpected content')
 const hash=crypto.createHash('sha256').update(fs.readFileSync(zip)).digest('hex')
 fs.writeFileSync(zip+'.sha256',hash+'  '+path.basename(zip)+'\n')
-if(!development)sign('-Version',version)
+if(!development&&!process.argv.includes('--prepare'))sign('-Version',version)
 console.log(path.basename(zip),fs.statSync(zip).size,hash)

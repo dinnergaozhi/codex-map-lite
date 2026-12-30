@@ -10,14 +10,14 @@ const {live}=require(path.join(root,'workspace/profile.cjs'))
 const {change,current,personal}=require(path.join(root,'permissions.cjs'))
 const {sessionIdentity,scope}=require(path.join(root,'core/privacy'))
 process.env.LOCALAPPDATA=old
-let user='A'
+let user='A',workspace='w'
 const thread={id:'shared',cwd:'C:\\test',name:'Demo',createdAt:1,updatedAt:1}
 const project=scope(thread).id
 async function rpc(method){
   if(method==='getAuthStatus')return {authMethod:'chatgpt'}
   if(method==='accountSession/list')return {activeSessionId:'session',sessions:[{
-    sessionId:'session',userId:user,selectedWorkspaceAccountId:'w',isActive:true,
-    workspaces:[{accountId:'w',name:'sample',isDeactivated:false}]
+    sessionId:'session',userId:user,selectedWorkspaceAccountId:workspace,isActive:true,
+    workspaces:[{accountId:workspace,name:'sample',isDeactivated:false}]
   }]}
   if(method==='thread/list')return {data:[thread]}
   if(method==='thread/turns/list')return {data:[{
@@ -54,6 +54,14 @@ async function test(){
     assert.equal(await b.api.canLocate(b.grant.revision),true)
     user='A'
     await assert.rejects(b.api.read())
+    workspace='second'
+    const other=(await sessionIdentity(rpc)).key
+    assert.notEqual(other,a.owner)
+    assert.equal(current(other).revision,null)
+    await assert.rejects(a.api.read())
+    await assert.rejects(a.api.save({notes:{[key]:'other'}}))
+    await assert.rejects(a.api.canLocate(a.grant.revision),/未授权/)
+    workspace='w'
     const before=personal(a.owner).read().view
     assert.equal(before.notes[key],'note-A')
     assert.equal(before.camera.z,1)

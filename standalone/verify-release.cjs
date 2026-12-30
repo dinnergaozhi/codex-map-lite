@@ -1,0 +1,16 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+const assert=require('node:assert/strict')
+const {name,version}=require('./plugin/package.json')
+const dir=path.resolve(process.argv[2]||path.join(__dirname,'../dist'))
+const zip=name+'-'+version+'.zip'
+const read=file=>fs.readFileSync(path.join(dir,file))
+const hash=crypto.createHash('sha256').update(read(zip)).digest('hex')
+const feed=JSON.parse(read('latest.json'))
+assert.equal(read(zip+'.sha256').toString().trim(),hash+'  '+zip)
+assert.equal(feed.version,version)
+assert.equal(feed.sha256,hash)
+const key=crypto.createPublicKey({key:require('./publisher-public.json'),format:'jwk'})
+assert(crypto.verify('sha256',Buffer.from([name,version,hash].join('/')),key,Buffer.from(feed.signature,'base64')))
+assert(fs.readFileSync(path.join(__dirname,'../docs/release-notes.md'),'utf8').includes(hash),'Update release notes')
+console.log('Verified publisher, version, ZIP, checksum and notes',version,hash)

@@ -47,5 +47,5 @@ public sealed partial class MapSwitch {
     }
 }
 class MapSwitchProbe {
-    public static int Main(){try{return MapSwitch.Probe(Encoding.UTF8.GetString(Convert.FromBase64String(Console.ReadLine())));}catch(Exception e){Console.WriteLine(e.GetType().Name);return 9;}}
+    public static int Main(){try{return MapSwitch.Probe(Encoding.UTF8.GetString(Convert.FromBase64String(Console.ReadLine())));}catch(Exception e){Console.WriteLine(e.GetType().Name+" "+e.HResult+" "+e.StackTrace);return 9;}}
 }

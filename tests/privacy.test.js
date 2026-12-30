@@ -112,8 +112,8 @@ test('workspace fallback rejects ambiguous, disabled and inaccessible logins',as
 })
 
 test('valid JSON with broken map metadata is detected before loading and not overwritten',async t=>{
-  const dir=fs.mkdtempDisposableSync(path.join(os.tmpdir(),'map-damaged-'))
-  t.after(()=>dir.remove())
+  const dir={path:fs.mkdtempSync(path.join(os.tmpdir(),'map-damaged-'))}
+  t.after(()=>fs.rmSync(dir.path,{recursive:true,force:true}))
   const key=(await id()).key,store=storage(dir.path,key)
   const file=path.join(dir.path,'accounts',key,'map-v4.json')
   for(const view of [{links:[null]},{positions:[['a',null]]},{titles:{a:5}},
