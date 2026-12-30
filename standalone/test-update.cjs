@@ -54,5 +54,34 @@ async function run(){
   fs.writeFileSync(path.join(dir,'codex-map-lite-'+version+'.zip'),'broken')
   await assert.rejects(update('0.9.7',true,feed.sha256),/校验/)
   console.log('PASS signed feed, version, downgrade, stale selection, tampered ZIP')
+  // Simulate actual GitHub release paths using the original signed bytes.
+  const original=global.fetch
+  const base='https://github.com/demo/lite/releases/latest/download'
+  const root=path.resolve(__dirname,'../dist')
+  const asset='codex-map-lite-'+version+'.zip'
+  const calls=[]
+  try{
+    global.fetch=async (url,options)=>{
+      calls.push(url.href)
+      assert.equal(options.redirect,'manual')
+      const file=path.posix.basename(url.pathname)
+      assert(['latest.json',asset].includes(file))
+      if(url.origin==='https://github.com'){
+        const location=url.href.startsWith(base)
+          ? '/demo/lite/releases/download/v'+version+'/'+file
+          : 'https://release-assets.githubusercontent.com/'+file
+        return new Response(null,{status:302,headers:{location}})
+      }
+      assert.equal(url.origin,'https://release-assets.githubusercontent.com')
+      return new Response(fs.readFileSync(path.join(root,file)))
+    }
+    process.env.CODEX_MAP_UPDATE_SOURCE=base
+    const checked=await update('0.9.9',false)
+    assert(checked.available)
+    const bytes=await require(path.join(out,'update.cjs')).load(base,asset,64*1024*1024)
+    assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),checked.sha256)
+    assert.equal(calls.length,6)
+    console.log('PASS simulated GitHub redirects with real signed manifest and ZIP')
+  }finally{global.fetch=original}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})
