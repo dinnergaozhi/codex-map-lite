@@ -1,6 +1,6 @@
 # 安装、升级与卸载
 
-使用 Windows 10/11 x64。先确认 `node -v` 至少为 22.13，`codex --version` 可执行，Codex 已登录，系统已安装 WebView2。无需安装 Electron。当前候选包尚未公开分发。
+使用 Windows 10/11 x64。先确认 `node -v` 至少为 22.13，`codex --version` 可执行，Codex 已登录，系统已安装 WebView2。无需安装 Electron。从 [GitHub 预发布页](https://github.com/dinnergaozhi/codex-map-lite/releases/tag/v1.0.0) 下载 codex-map-lite-1.0.0.zip，请勿下载 Source code。
 
 1. 在下载目录执行 `Get-FileHash .\codex-map-lite-1.0.0.zip -Algorithm SHA256`，与可信渠道公布的摘要核对。若不一致，停止安装。更新清单签名不等同于 Windows 程序签名。
 2. 完整解压并保留目录。保存工作，运行「环境检测.exe」后运行「安装插件.exe」。安装程序会关闭旧切换框。不要直接从压缩包内启动。

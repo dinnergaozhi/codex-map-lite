@@ -48,7 +48,7 @@
 
 ## 可选命令行
 
-在「环境检测」中点「检查更新」。默认读取解压目录上一级的 latest.json 和对应 ZIP。也可将环境变量 CODEX_MAP_UPDATE_SOURCE 设为可信的本机目录或 HTTPS 目录。仅在点击检查或升级时访问更新源。未配置公网地址时不会自动联网。GitHub Releases 可使用 https://github.com/OWNER/REPO/releases/latest/download 目录（将 OWNER 和 REPO 换成实际发布者和仓库名）。仅允许同源 HTTPS 跳转及 GitHub 指定资源域名，最多 4 次。旧版 v0.9.9 不支持资源重定向，请手动下载解压，或将清单与 ZIP 放入同一本地目录升级。
+在「环境检测」中点「检查更新」。默认读取解压目录上一级的 latest.json 和对应 ZIP。也可将环境变量 CODEX_MAP_UPDATE_SOURCE 设为可信的本机目录或 HTTPS 目录。仅在点击检查或升级时访问更新源。未配置公网地址时不会自动联网。GitHub Releases 可使用 https://github.com/dinnergaozhi/codex-map-lite/releases/download/v1.0.0 目录（固定为此预发布版本）。仅允许同源 HTTPS 跳转及 GitHub 指定资源域名，最多 4 次。旧版 v0.9.9 不支持资源重定向，请手动下载解压，或将清单与 ZIP 放入同一本地目录升级。
 
 发现新版后点「一键升级」。系统校验发布签名、版本和 ZIP 哈希，升级后再次检查安装文件。新包保存在本机 CodexMapLite 下的 updates 目录。点击「诊断报告」可另存 JSON，只列运行环境、版本、安装完整性和登录授权状态，不含会话正文和目录。
 

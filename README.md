@@ -1,6 +1,6 @@
 # Codex Map Lite
 
-Windows 上的 Codex 会话地图 · **v1.0.0 本地候选版** · [English](README_EN.md)
+Windows 上的 Codex 会话地图 · **v1.0.0 预发布** · [English](README_EN.md)
 
 在多个项目里找回某一轮问答。按 **Ctrl + K** 搜索，先在右栏核对上下文，再点卡片回到原对话。也可以用时间线回顾过程，把两轮回答放在一起比较。
 
@@ -8,10 +8,12 @@ Windows 上的 Codex 会话地图 · **v1.0.0 本地候选版** · [English](REA
 
 [地图](docs/screenshots/map.png) · [搜索](docs/screenshots/search.png) · [定位](docs/screenshots/result.png) · [时间线](docs/screenshots/timeline.png) · [对比](docs/screenshots/compare.png)　以上均为模拟会话。
 
+[**下载 Windows x64 安装包**](https://github.com/dinnergaozhi/codex-map-lite/releases/download/v1.0.0/codex-map-lite-1.0.0.zip) · [发布说明与 SHA-256](https://github.com/dinnergaozhi/codex-map-lite/releases/tag/v1.0.0)
+
 ## 三步开始
 
 1. 准备 Windows 10/11 x64、已登录 ChatGPT 账号的 Codex 桌面客户端、可用的 Codex CLI、Node.js x64 22.13+（建议 24 LTS）和 Edge WebView2 Runtime。
-2. 获取可信的 `codex-map-lite-1.0.0.zip`，核对 SHA-256，完整解压。保存编辑后双击 **安装插件.exe**。Windows 程序尚无代码签名，来源不明时不要继续。
+2. 下载上方安装包，核对 SHA-256，完整解压。保存编辑后双击 **安装插件.exe**。Windows 程序尚无代码签名，来源不明时不要继续。
 3. 选择项目并授权，切到「会话地图」。按 **Ctrl + G** 定位轮次。需要自然语言调用时，在设置中启用「查询和定位」，新建对话输入「用 $lite-map 打开会话地图」。
 
 这是独立开发的本地插件。切换框使用 Windows 浮层和 UI 自动化，客户端布局、同名对话与多窗口会影响原文跳转。搜索结果随索引加载补齐。工具默认关闭，启用后返回的历史片段会进入当前 Codex 对话。备注以明文存储。
