@@ -18,6 +18,7 @@ const icons = {
   hide:'M4 4h16v16H4zM8 12l4 4 4-4',x:'M6 6l12 12M6 18L18 6',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
   cursor:'M4 3l6 17 3-7 7-3z',hand:'M6 13V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v7-5a2 2 0 0 1 4 0v6-3a2 2 0 0 1 4 0v6a7 7 0 0 1-7 7h-3a7 7 0 0 1-5-2l-5-6a2 2 0 0 1 3-2l1 1',
   dots:'M6 12h.1M12 12h.1M18 12h.1', detail:'M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',
+  outbound:'M6 18L18 6M7 6h11v11',
   copy:'M9 9h12v12H9zM15 6V3H3v12h3'
 }
 function icon(name) {
@@ -336,6 +337,16 @@ function mountBody(node,item,grip,head,meta){
   more.innerHTML = icon('detail')+'详情'
   more.onclick = () => selectNode(node)
   foot.append(copy,more)
+  if (window.mapJump && window.chrome?.webview) {
+    const jump = el('button','nativeJump')
+    jump.innerHTML = '前往 Codex'+icon('outbound')
+    jump.title = '在 Codex 原生对话中定位到这一轮'
+    jump.onclick = () => {
+      selectNode(node)
+      window.mapJump(t.key)
+    }
+    foot.append(jump)
+  }
   item.append(grip,meta,head,body,metrics(t),foot)
   cardActions(node,foot)
   if (children.length) {
@@ -616,7 +627,7 @@ vp.onpointerup = e => {
   if (gesture?.id!==e.pointerId) return
   const g = gesture
   release()
-  if (!g.moved && (g.hit || g.node)) { const n=g.hit||g.node; selectNode(n); window.mapJump?.(n.t.key) }
+  if (!g.moved && (g.hit || g.node)) selectNode(g.hit || g.node)
 }
 vp.onpointercancel = release
 window.addEventListener('blur',() => { release(); space=false; setTool(pan) })

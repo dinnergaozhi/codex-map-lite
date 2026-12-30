@@ -24,7 +24,7 @@ async function run(){
     const status=(await call('mcpServerStatus/list',{})).data.find(x=>x.name===name)
     assert.equal(status?.serverInfo?.version,version,status?.toolsError)
     console.log('Isolated plugin',version,Object.keys(status.tools))
-    assert.deepEqual(Object.keys(status.tools).sort(),['atlas_open','atlas_search','atlas_sessions','atlas_turn'])
+    assert.deepEqual(Object.keys(status.tools).sort(),['atlas_open','atlas_search','atlas_sessions','atlas_setup','atlas_turn'])
     if(process.argv.includes('--audit')){
       const {thread}=await call('thread/start',{ephemeral:true,cwd:process.cwd(),sandbox:'read-only',approvalPolicy:'never'})
       for(const [tool,args] of Object.entries({atlas_sessions:{},atlas_search:{query:'fixture'},atlas_turn:{session:'test',id:'test'},atlas_open:{}})){
@@ -34,7 +34,7 @@ async function run(){
         assert.deepEqual(Object.keys(body),['error'])
         assert.match(body.error,/未授权|暂时无法/)
       }
-      console.log('PASS all four tools denied in empty profile')
+      console.log('PASS all four history tools denied in empty profile')
     }
   })
 }

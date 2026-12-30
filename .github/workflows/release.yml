@@ -18,8 +18,8 @@ jobs:
       - run: npm run build
       - shell: pwsh
         run: |
-          Set-Content dist/codex-map-lite-1.1.0/stale.txt stale
+          Set-Content dist/codex-map-lite-1.1.1/stale.txt stale
           npm run build
-          if ($LASTEXITCODE -or (Test-Path dist/codex-map-lite-1.1.0/stale.txt)) {throw 'Clean build failed'}
+          if ($LASTEXITCODE -or (Test-Path dist/codex-map-lite-1.1.1/stale.txt)) {throw 'Clean build failed'}
       - run: npm run regression
       - run: Get-FileHash dist/*-dev.zip

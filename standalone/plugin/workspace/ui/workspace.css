@@ -1,3 +1,16 @@
+.card footer:has(.nativeJump) button{padding-inline:6px}
+.card footer button.nativeJump:last-child{
+  margin-left:4px;padding-inline:10px;gap:3px;border-radius:999px;
+  color:#075cba;background:#e8f2ff;font-weight:600;
+}
+.card footer button.nativeJump:hover{background:#d6eaff}
+.card footer button.nativeJump:active{background:#c1dfff}
+.card footer button.nativeJump:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  .card footer button.nativeJump{transition:transform 100ms ease-out,background-color 100ms ease-out}
+  .card footer button.nativeJump:active{transform:scale(.97)}
+}
+
 /* Desktop proportions are unchanged on a normal window. Keep the full toolbar
    reachable on a narrow split-screen and leave room for the selected card. */
 @media(max-width:1050px){

@@ -50,14 +50,9 @@ function build(){
   copy('node_modules/diff/dist/diff.js',workspace+'diff.cjs')
   copy('node_modules/diff/LICENSE',workspace+'diff-LICENSE')
   const privacy=fs.readFileSync(path.join(__dirname,'privacy.html'),'utf8')
-  // Only a primary click on a card jumps. Footer actions, pan and drag retain desktop semantics.
-  transform('desktop/map.js',ui+'map.js',source=>{
-    const click='if (!g.moved && (g.hit || g.node)) selectNode(g.hit || g.node)'
-    if(!source.includes(click))throw Error('Map click handler changed')
-    return source.replace('moveTo(byTurn.get(t),z>=.7)','moveTo(byTurn.get(t),false)')
-      .replace("function sidebar() {","function sidebar() {\n  if(window.mapSidebar(group,current))return")
-      .replace(click,'if (!g.moved && (g.hit || g.node)) { const n=g.hit||g.node; selectNode(n); window.mapJump?.(n.t.key) }')
-  })
+  transform('desktop/map.js',ui+'map.js',source=>source
+    .replace('moveTo(byTurn.get(t),z>=.7)','moveTo(byTurn.get(t),false)')
+    .replace("function sidebar() {","function sidebar() {\n  if(window.mapSidebar(group,current))return"))
   transform('desktop/index.html',ui+'index.html',s=>s
     .replace(/<dialog id="privacy"[\s\S]*?<\/dialog>/,()=>privacy)
     .replace("img-src 'self'", "img-src 'self'; connect-src 'self'")
