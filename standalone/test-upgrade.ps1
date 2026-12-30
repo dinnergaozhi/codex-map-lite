@@ -1,4 +1,5 @@
 # End-to-end smoke test against the real ZIP with an empty, private Codex profile.
+param([switch]$Rehearsal)
 $ErrorActionPreference='Stop'
 $project=Split-Path -LiteralPath $PSScriptRoot
 $qa=Join-Path $project ('.test-output\setup-'+[guid]::NewGuid().ToString('N').Substring(0,8))
@@ -42,6 +43,11 @@ $env:CODEX_MAP_CHILD='1'
 $target=Join-Path $qa '升级 测试'
 Expand-Archive -LiteralPath "$project/dist/codex-map-lite-0.9.9.zip" -DestinationPath $target
 $pkg=Join-Path $target 'codex-map-lite-0.9.9'
+if($Rehearsal){
+  $env:CODEX_MAP_UPDATE_SOURCE=Join-Path $qa 'test-feed'
+  node "$PSScriptRoot/rehearse.cjs" $pkg $env:CODEX_MAP_UPDATE_SOURCE
+  if($LASTEXITCODE){throw 'Fixture error'}
+}
 Set-Location $pkg
 $base=Join-Path $env:LOCALAPPDATA 'CodexMapLite'
 if((node install.cjs install | ConvertFrom-Json).installed -ne '0.9.9'){throw 'baseline install failed'}

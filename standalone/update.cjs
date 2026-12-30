@@ -8,9 +8,23 @@ const versionPattern=/^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/
 const newer=(a,b)=>a.localeCompare(b,'en',{numeric:true})>0
 async function load(base,file,max){
   if(/^https:\/\//i.test(base)){
-    const url=new URL(file,base.replace(/\/?$/,'/'))
-    if(url.username||url.password||url.protocol!=='https:')fail('更新地址无效。')
-    const response=await fetch(url,{signal:AbortSignal.timeout(20000),redirect:'error',credentials:'omit'})
+    const origin=new URL(base)
+    if(origin.search||origin.hash)fail('更新源必须是目录。')
+    let url=new URL(file,base.replace(/\/?$/,'/'))
+    const signal=AbortSignal.timeout(20000)
+    let response
+    for(let hop=0; ; hop++){
+      const asset=origin.origin==='https://github.com' &&
+        ['https://release-assets.githubusercontent.com','https://objects.githubusercontent.com'].includes(url.origin)
+      if(hop>4||url.username||url.password||url.protocol!=='https:'||
+          (url.origin!==origin.origin&&!asset))fail('更新地址无效。')
+      response=await fetch(url,{signal,redirect:'manual',credentials:'omit',referrerPolicy:'no-referrer'})
+      if(![301,302,303,307,308].includes(response.status))break
+      await response.body?.cancel()
+      const location=response.headers.get('location')
+      if(!location)fail('缺少更新跳转地址。')
+      url=new URL(location,url)
+    }
     if(!response.ok)fail('更新服务暂不可用。')
     let length=0
     const chunks=[]
@@ -63,4 +77,4 @@ async function update(current,apply,expected){
   if(!run('doctor').intact)fail('安装后检测失败，请重新运行环境检测。')
   return {installed:version,folder:cwd}
 }
-module.exports={update,newer}
+module.exports={update,newer,load}
