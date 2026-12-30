@@ -6,9 +6,10 @@ const int=(min,max=2147483647)=>({type:'integer',minimum:min,maximum:max})
 const offset=int(0),page={offset,limit:int(1,30)},target={session:str(200),id:str(200)}
 function tool(name,description,properties,required=[]){
   return {name,description,inputSchema:{type:'object',properties,required,additionalProperties:false},
-    annotations:{readOnlyHint:name!=='atlas_open',destructiveHint:false,openWorldHint:false}}
+    annotations:{readOnlyHint:name!=='atlas_open'&&name!=='atlas_setup',destructiveHint:false,openWorldHint:false}}
 }
 const tools=[
+  tool('atlas_setup','首次使用时打开本机项目选择窗口。仅在用户要求初始化时调用。不会授予权限或返回历史。',{}),
   tool('atlas_sessions','列出 Lite 已授权项目的本机会话，query 可筛选标题。',{query:str(160),...page}),
   tool('atlas_search','在 Lite 项目中按字面关键词搜索提问、回答和已保存进度。',{query:str(160),session:str(200),...page},['query']),
   tool('atlas_turn','用 Lite 搜索返回的 session 和 id 读取一轮问答，按 offset 分页。',{...target,offset},['session','id']),
@@ -50,7 +51,9 @@ function serve(source=reader()){
     if(!valid(op,args)) return fail(-32602,'Invalid arguments')
     let data
     try{
-      if(op==='atlas_open'){
+      if(op==='atlas_setup'){
+        data=await require('./switch.cjs').setup(source)
+      }else if(op==='atlas_open'){
         data=await require('./switch.cjs').openMap(source,args)
       }else{
         reading??=source.read().finally(()=>{reading=null})

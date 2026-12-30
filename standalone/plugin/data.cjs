@@ -41,7 +41,8 @@ function reader(pin,run=fresh,permission=grant,mode='mcp'){
     }))
     return {owner,sessions:graph.build(data)}
   })
-  return {verify,read}
+  const needsSetup=()=>run(async call=>!current(await identify(call)).projects.length)
+  return {verify,read,needsSetup}
 }
 function target(sessions,{session,id}){
   const s=sessions.find(s=>s.id===session)

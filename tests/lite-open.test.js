@@ -4,6 +4,15 @@ const {openMap}=require('../standalone/plugin/switch.cjs')
 
 const source={verify:async()=>({mcp:'navigate'})}
 const unexpected=()=>assert.fail('unexpected launch')
+test('first use opens only the native chooser and cannot grant or query',async()=>{
+  const {setup}=require('../standalone/plugin/switch.cjs')
+  const first={needsSetup:async()=>true,read:unexpected,verify:unexpected}
+  const ack={queued:true,rendered:false}
+  assert.equal(await setup(first,async(...args)=>{assert.deepEqual(args,[true]);return ack}),ack)
+  assert((await setup(first,async()=>null)).error)
+  assert((await setup({needsSetup:async()=>false},unexpected)).error)
+  await assert.rejects(setup({needsSetup:async()=>{throw Error('offline')}},unexpected),/offline/)
+})
 test('Lite background acknowledgement is distinct from actual rendering',async()=>{
   for(const result of [{mode:'switch',rendered:false,queued:true},{mode:'switch',rendered:true}]){
     const data=await openMap(source,{},async show=>{assert.equal(show,true);return result},unexpected)

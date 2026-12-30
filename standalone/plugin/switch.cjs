@@ -98,4 +98,8 @@ if(require.main===module){
     else start(null)
   }
 }
-module.exports={launch,openMap}
+async function setup(source,show=launch){
+  if(!await source.needsSetup())return {error:'已有项目授权，请从右上角切换框进入地图的「设置与隐私」。'}
+  return await show(true)||{error:'请确认使用 Windows x64、已安装 WebView2 并已打开 Codex 对话窗口。'}
+}
+module.exports={launch,openMap,setup}

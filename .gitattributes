@@ -1,4 +1,10 @@
 * text=auto eol=lf
+plugins/** -text linguist-generated=true whitespace=cr-at-eol
+plugins/**/LICENSE.txt -whitespace
+plugins/**/ant-NOTICES.txt -whitespace
+*.dll binary
+*.exe binary
 *.ico binary
 *.png binary
 *.gif binary
+plugins/**/diff.cjs -whitespace

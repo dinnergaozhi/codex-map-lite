@@ -1,8 +1,12 @@
-# Codex Map Lite v1.0.0
+# Codex Map Lite v1.1.0
 
 在 Windows 版 Codex 右上角切换「对话 / 会话地图」。地图覆盖整个工作区，保留地图自己的会话侧栏、地图 / 详情 / 时间线 / 对比、底部工具和可调详情栏。切回对话会恢复原窗口。切换框由插件内置的独立 Windows 浮层提供，不修改 Codex 客户端。
 
 需要 Windows 10 / 11 x64、已通过 ChatGPT 登录的 Codex、Node.js x64 22.13+（建议 24 LTS）和系统 Microsoft Edge WebView2 Runtime。插件内含 WebView2 SDK 所需 DLL、网页与渲染依赖。无需 Office、Electron、旧版地图或 npm install。可与桌面版 v0.8.2 共存。Windows 组件未签名。
+
+## v1.1.0 插件市场安装
+
+也可以在 PowerShell 执行 `codex plugin marketplace add dinnergaozhi/codex-map-lite`，重启 Codex，在插件目录的 Codex Map GitHub 中安装 Codex Map Lite。新建对话输入「用 $lite-map 初始化会话地图」，在本机选择项目。不需要再运行安装器。两种方式只选一种。
 
 ## v1.0.0 变化
 
@@ -48,7 +52,7 @@
 
 ## 可选命令行
 
-在「环境检测」中点「检查更新」。默认读取解压目录上一级的 latest.json 和对应 ZIP。也可将环境变量 CODEX_MAP_UPDATE_SOURCE 设为可信的本机目录或 HTTPS 目录。仅在点击检查或升级时访问更新源。未配置公网地址时不会自动联网。GitHub Releases 可使用 https://github.com/dinnergaozhi/codex-map-lite/releases/download/v1.0.0 目录（固定为此预发布版本）。仅允许同源 HTTPS 跳转及 GitHub 指定资源域名，最多 4 次。旧版 v0.9.9 不支持资源重定向，请手动下载解压，或将清单与 ZIP 放入同一本地目录升级。
+在「环境检测」中点「检查更新」。默认读取解压目录上一级的 latest.json 和对应 ZIP。也可将环境变量 CODEX_MAP_UPDATE_SOURCE 设为可信的本机目录或 HTTPS 目录。仅在点击检查或升级时访问更新源。未配置公网地址时不会自动联网。GitHub Releases 可使用 https://github.com/dinnergaozhi/codex-map-lite/releases/download/v1.1.0 目录（固定为此预发布版本）。仅允许同源 HTTPS 跳转及 GitHub 指定资源域名，最多 4 次。旧版 v0.9.9 不支持资源重定向，请手动下载解压，或将清单与 ZIP 放入同一本地目录升级。
 
 发现新版后点「一键升级」。系统校验发布签名、版本和 ZIP 哈希，升级后再次检查安装文件。新包保存在本机 CodexMapLite 下的 updates 目录。点击「诊断报告」可另存 JSON，只列运行环境、版本、安装完整性和登录授权状态，不含会话正文和目录。
 

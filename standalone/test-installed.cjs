@@ -5,9 +5,10 @@ const assert=require('node:assert/strict'),path=require('node:path')
 const {spawn,execFileSync}=require('node:child_process')
 const {createInterface}=require('node:readline')
 const {dest,name,version}=require('./build.cjs')
-const {executable}=require(path.join(dest,'core/history'))
+const {executable}=require(path.join(process.env.LITE_MARKET_TEST_ROOT||dest,'core/history'))
 const direct=process.argv.includes('--direct')
 function absent(){
+  if(process.argv.includes('--discovery'))return
   if(process.platform==='win32'){
     const list=execFileSync(path.join(process.env.SystemRoot,'System32/tasklist.exe'),['/FI','IMAGENAME eq Codex Map.exe','/NH'],{windowsHide:true})
     if(list.toString().includes('Codex Map.exe')&&process.argv.includes('--coexist')){
@@ -58,7 +59,7 @@ async function run(){
     const hello=await call('initialize',{clientInfo:{name:'map_lite_qa',version},protocolVersion:'2025-06-18',capabilities:{experimentalApi:true}})
     if(direct){
       assert.equal(hello.serverInfo.version,version)
-      assert.equal((await call('tools/list',{})).tools.length,4)
+      assert.equal((await call('tools/list',{})).tools.length,5)
     }
     let thread
     if(!direct){
@@ -68,10 +69,18 @@ async function run(){
       const servers=(await call('mcpServerStatus/list',{})).data
       const status=servers.find(s=>s.name===name)
       assert.equal(status?.serverInfo?.version,version)
-      assert.equal(Object.keys(status.tools).length,4)
-      console.log('Codex discovered',name,version,'Skill and four tools')
+      assert.equal(Object.keys(status.tools).length,5)
+      console.log('Codex discovered',name,version,'Skill and five tools')
       absent()
       thread=(await call('thread/start',{ephemeral:true,cwd:process.cwd(),sandbox:'read-only',approvalPolicy:'never'})).thread
+    }
+    if(process.argv.includes('--discovery')){
+      assert(!direct)
+      const response=await call('mcpServer/tool/call',{threadId:thread.id,server:name,tool:'atlas_sessions',arguments:{}})
+      assert(response.isError)
+      assert.match(JSON.parse(response.content[0].text).error,/未授权|暂时无法/)
+      console.log('PASS no data before authorization')
+      return
     }
     const invoke=async(tool,args={})=>{
       const start=Date.now()

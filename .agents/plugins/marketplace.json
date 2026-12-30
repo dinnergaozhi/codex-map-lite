@@ -1,0 +1,20 @@
+{
+  "name": "codex-map-github",
+  "interface": {
+    "displayName": "Codex Map GitHub"
+  },
+  "plugins": [
+    {
+      "name": "codex-map-lite",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-map-lite"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

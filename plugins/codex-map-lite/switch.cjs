@@ -1,0 +1,105 @@
+'use strict'
+const {fork,spawn}=require('node:child_process')
+const path=require('node:path'),fs=require('node:fs')
+const {version}=require('./package.json')
+const home=path.join(process.env.LOCALAPPDATA||require('node:os').homedir(),'CodexMapLite')
+const disabled=path.join(home,'switch.disabled')
+const executable=path.join(__dirname,'windows',version,'MapSwitch.exe')
+
+async function openMap(source,args,show=launch,browse){
+  const pin=await source.verify()
+  if(pin.mcp!=='navigate')throw Error('当前只允许查询，打开地图请在设置与隐私中允许定位。')
+  if(args.browser){
+    const open=browse||require('./view.cjs').open
+    return {...await open(pin,args),mode:'browser'}
+  }
+  const target=args.session?{session:args.session,id:args.id,revision:pin.revision}:null
+  const result=await show(true,target).catch(()=>null)
+  return result||{error:'未收到整页地图的确认，请检查 Codex 工作区和切换框后重试。'}
+}
+
+// A separate process owns the WebView and the in-memory index. Never put a
+// view URL, a thread title or an account identifier on a process command line.
+function launch(show=false,target=null){
+  if(process.platform!=='win32'||!fs.existsSync(executable)||process.env.CODEX_MAP_CHILD==='1')return Promise.resolve(null)
+  if(!show&&(fs.existsSync(disabled)||!fs.existsSync(path.join(home,'grants'))))return Promise.resolve(null)
+  return new Promise(resolve=>{
+    const child=fork(__filename,[show?'--show':'--auto'],{
+      cwd:__dirname,detached:true,windowsHide:true,stdio:['ignore','ignore','ignore','ipc'],
+      env:{...process.env,CODEX_MAP_CHILD:'1'}
+    })
+    if(show)child.send({target},()=>{})
+    const timer=setTimeout(()=>finish(null),10000)
+    function finish(result){
+      clearTimeout(timer)
+      if(child.connected)child.disconnect()
+      child.unref()
+      resolve(result)
+    }
+    child.once('message',finish).once('error',()=>finish(null)).once('exit',()=>finish(null))
+    if(!show)finish(null)
+  })
+}
+
+async function run(mode,capture,target,retries=2){
+  process.env.CODEX_MAP_CHILD='1'
+  const debug=!process.send
+  const log=line=>{if(debug)console.log(line)}
+  let child,service,restart=false,ready=false,stopped=false
+  try{
+    const args=[mode]
+    if(mode==='--check'&&capture)args.push(path.resolve(capture))
+    child=spawn(executable,args,{cwd:path.dirname(executable),windowsHide:true,stdio:['pipe','pipe','ignore']})
+    const exit=new Promise((resolve,reject)=>{
+      child.once('error',reject)
+      child.once('close',code=>resolve(code??1))
+    })
+    exit.catch(()=>{})
+    child.stdin.on('error',()=>{})
+    // Start loading the CLR while Node initializes the loopback service.
+    // The native child blocks on stdin until both are ready.
+    const {host,live}=require('./workspace/page.cjs')
+    const source=live(undefined,mode!=='--auto')
+    service=await host(source,log,target?.session)
+    child.stdin.write(service.url+'\n'+(target?Buffer.from(JSON.stringify(target)).toString('base64'):'')+'\n')
+    const lines=require('node:readline').createInterface({input:child.stdout})
+    lines.on('line',line=>{
+      log(line)
+      if(line==='map')source.prepare()
+      if(line.startsWith('ready '))ready=true
+      if(line==='locked'||line==='disabled')stopped=true
+      if(line==='missing'&&process.connected)process.send({error:'目标轮次不可用，请核对授权并刷新。'})
+      if(line==='disabled'){
+        fs.mkdirSync(home,{recursive:true})
+        fs.writeFileSync(disabled,'')
+      }
+      if(line==='no workspace'&&process.connected)process.send({error:'未识别到 Codex 工作区，请打开对话窗口后重试。'})
+      if(line==='queued'||line==='rendered'){
+        fs.rmSync(disabled,{force:true})
+        if(process.connected)process.send(line==='queued'
+          ?{rendered:false,queued:true,mode:'switch',located:false,message:'切回 Codex 工作区后会自动展开会话地图。'}
+          :{rendered:true,mode:'switch',located:!!target})
+      }
+    })
+    process.exitCode=await exit
+    restart=mode!=='--check'&&ready&&!stopped&&retries>0&&process.exitCode!==0
+  }finally{child?.stdin?.end();service?.close()}
+  if(restart){
+    await new Promise(resolve=>setTimeout(resolve,500*(3-retries)))
+    if(!fs.existsSync(disabled))return run(process.connected?mode:'--auto',null,process.connected?target:null,retries-1)
+  }
+}
+if(require.main===module){
+  const [mode='--show',capture]=process.argv.slice(2)
+  if(!['--show','--auto','--check'].includes(mode))process.exitCode=2
+  else {
+    const start=target=>run(mode,capture,target).catch(e=>{console.error('Map switch failed',e.code||e.name);process.exitCode=1})
+    if(mode==='--show'&&process.send)process.once('message',msg=>start(msg.target))
+    else start(null)
+  }
+}
+async function setup(source,show=launch){
+  if(!await source.needsSetup())return {error:'已有项目授权，请从右上角切换框进入地图的「设置与隐私」。'}
+  return await show(true)||{error:'请确认使用 Windows x64、已安装 WebView2 并已打开 Codex 对话窗口。'}
+}
+module.exports={launch,openMap,setup}

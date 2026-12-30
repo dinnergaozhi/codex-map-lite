@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "codex-map-lite": {
+      "command": "node",
+      "cwd": ".",
+      "args": ["./server.cjs", "serve"]
+    }
+  }
+}

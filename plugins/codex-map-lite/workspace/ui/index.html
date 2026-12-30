@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex Map</title><script src="bridge.js"></script>
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="actions.css">
+<link rel="stylesheet" href="github.min.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="ant.css">
+<script defer src="highlight.min.js"></script>
+<script defer src="markdown.js"></script>
+<script defer src="graph.js"></script>
+<script defer src="map.js"></script>
+<script defer src="actions.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="notebook.js"></script>
+<script defer src="navigation.js"></script>
+<script defer src="finder.js"></script>
+<script defer src="settings.js"></script>
+<script defer src="feedback.js"></script>
+<script defer src="detail-resize.js"></script>
+<script defer src="ant-ui.js"></script>
+<link rel="stylesheet" href="workspace.css"></head>
+<body>
+<aside id="side">
+  <header><img class="logo" src="icon.svg" alt=""><strong>Codex Map</strong><button id="collapse" title="收起侧栏" data-icon="panel"></button></header>
+  <button id="search" title="搜索全部问答 (Ctrl+K)"><span data-icon="search"></span>全局搜索<kbd>Ctrl K</kbd></button>
+  <button id="bookmarks"><span data-icon="star"></span>我的收藏<span id="starCount"></span></button>
+  <label for="projects">工作区</label>
+  <div class="picker"><span data-icon="folder"></span><select id="projects" aria-label="选择项目"></select></div>
+  <div class="label"><span id="total">会话</span><button id="refresh" title="重新读取本机会话 (Ctrl+R)" data-icon="refresh"></button></div>
+  <nav id="threads"></nav>
+  <button id="settings"><span data-icon="settings"></span>设置与隐私<small id="mapVersion"></small></button>
+  <footer><button id="sync" title="自动同步"><i></i><span id="source">本机会话</span></button><button id="help" title="键盘快捷键 (?)" data-icon="keyboard"></button></footer>
+</aside>
+<main>
+  <header id="top">
+    <button id="expand" title="展开侧栏" data-icon="panel"></button>
+    <div class="tabs"><button id="mapMode" class="current">地图</button><button id="readMode">详情</button><button id="timeMode">时间线</button><button id="compareMode">对比</button></div>
+    <div id="controls">
+      <div class="segment"><button id="all" class="current">全工作区</button><button id="one" title="仅显示当前会话和子分支 (Z)">聚焦会话</button></div>
+      <button id="arrange" title="恢复自动排列"><span data-icon="arrange"></span>整理</button>
+      <button id="locate" title="定位选中轮次 (F)"><span data-icon="locate"></span>定位</button>
+      <button id="fit" title="适应全部 (Shift+1)" data-icon="fit"></button>
+      <button id="minus" title="缩小 (-)" data-icon="minus"></button>
+      <button id="zoom" title="恢复原始比例 (0)">100%</button>
+      <button id="plus" title="放大 (+)" data-icon="plus"></button>
+    </div>
+    <button id="hide" title="隐藏会话地图 (Ctrl+Alt+M)" data-icon="hide"></button>
+  </header>
+  <div id="body">
+    <section id="timeline" hidden>
+      <div class="timeBar"><div><small id="rangeInfo"></small><h2>开发时间线</h2></div>
+        <input type="search" id="timeFilter" placeholder="搜索当前项目">
+        <select id="timeScope"><option>整个工作区</option><option>当前会话</option><option>有文件修改</option><option>命令异常</option></select>
+        <button id="reverse">最新在前</button><button id="stage" class="primary">AI 阶段总结</button></div>
+      <div id="events"></div>
+    </section>
+    <section id="viewport" tabindex="0" aria-label="会话画布">
+      <div id="canvasClip">
+        <canvas id="overview" hidden aria-label="缩略全图，点击节点查看问答"></canvas>
+        <div id="world"><svg id="edges" width="1" height="1"></svg><div id="cards"></div></div>
+      </div>
+      <div id="tools">
+        <button id="back" data-icon="left" title="后退 (Alt+←)" disabled></button>
+        <button id="forward" data-icon="right" title="前进 (Alt+→)" disabled></button>
+        <button id="miniToggle" data-icon="mini" title="切换小地图 (M)" aria-pressed="false"></button>
+        <button id="resumeDraft" hidden>返回分支草稿</button>
+        <button id="select" class="current" title="选择并拖动卡片 (V)" data-icon="cursor"></button>
+        <button id="hand" title="平移画布 (H / 按住空格)" data-icon="hand"></button>
+      </div>
+      <div id="navigator">
+        <span id="mapInfo"></span>
+        <canvas id="mini" aria-label="小地图，点击或拖动平移画布"></canvas>
+        <button id="miniClose" data-icon="x" title="收起小地图"></button>
+      </div>
+      <form id="jump" title="输入轮次后按 Enter 定位 (Ctrl+G)">
+        <input type="number" id="number" min="1" value="1" aria-label="跳转到第几轮">
+        <span id="note"></span>
+      </form>
+    </section>
+    <article id="detail" hidden>
+      <div id="detailGrip" role="separator" aria-orientation="vertical" aria-controls="detail"
+        aria-label="调整详情栏宽度" title="左右拖动调整宽度，双击恢复默认" tabindex="0"></div>
+      <header><div class="detailInfo"><strong id="threadName"></strong><b id="counter"></b></div><button id="prev" title="上一轮 (←)" data-icon="left"></button><button id="next" title="下一轮 (→)" data-icon="right"></button><button id="wide" title="切换阅读宽度" data-icon="fit"></button><button id="close" title="关闭详情 (Esc)" data-icon="x"></button></header>
+      <div id="detailTabs"></div>
+      <div id="reader"><div id="paper"></div><div id="activity" hidden></div></div>
+      <footer id="actions"></footer>
+    </article>
+  </div>
+</main>
+<div id="status" role="status">正在连接本机 Codex…</div>
+<div id="context" hidden></div>
+<dialog id="comparison" class="large">
+  <header><strong>方案对比</strong><select id="compareScope"><option>所选两轮</option><option>从共同分叉点到所选轮次</option></select><button data-icon="x" title="关闭"></button></header>
+  <div id="pair"></div><div id="report"></div>
+</dialog>
+<dialog id="viewer" class="large"><header><strong></strong><button data-icon="x" title="关闭"></button></header><div class="dialogBody"></div></dialog>
+<dialog id="notebook"><header><strong></strong><button data-icon="x" title="关闭"></button></header><div class="dialogBody"></div></dialog>
+<dialog id="assistant"><header><strong></strong><button data-icon="x" title="关闭"></button></header><div class="dialogBody"></div></dialog>
+<dialog id="aiPreview"><header><strong>确认发送的问答节选</strong><button title="关闭" data-icon="x"></button></header><div class="dialogBody"></div></dialog>
+<dialog id="finder">
+  <header><span data-icon="search"></span><input id="query" aria-label="全局搜索" maxlength="500" placeholder="搜索已授权项目中的会话、问答、标题和备注" autocomplete="off"><kbd>Esc</kbd></header>
+  <div class="filters">
+    <select id="scope" aria-label="搜索范围"><option>全部项目</option><option>当前项目</option><option>当前会话</option></select>
+    <select id="field" aria-label="搜索内容"><option>全部内容</option><option>提问</option><option>回答</option><option>备注</option><option>标题</option><option>会话</option></select>
+    <div id="hits" role="status"></div>
+  </div>
+  <div class="findBody"><div id="results"></div><section id="peek"></section></div>
+  <footer><span>↑ ↓ 选择　 Enter 定位</span><button id="earlier">上一页</button><span id="pages"></span><button id="later">下一页</button><button id="openHit" class="primary">定位到地图</button></footer>
+</dialog>
+<dialog id="library">
+  <header><strong id="libTitle"></strong><button data-icon="x" title="关闭"></button></header>
+  <input id="libFilter" placeholder="搜索会话、提问和备注">
+  <div id="entries"></div>
+</dialog>
+<dialog id="shortcuts">
+  <header><strong>快捷操作</strong><button title="关闭" data-icon="x"></button></header>
+  <div id="keys"></div>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacyTitle">
+  <header><img class="logo" src="icon.svg" alt=""><strong>Codex Map Lite</strong><small id="accountLabel"></small><button id="feedbackOpen" hidden></button></header>
+  <div id="privacyBody">
+    <h2 id="privacyTitle">正在确认本机账号…</h2>
+    <section id="welcome" hidden>
+      <ol class="guide">
+        <li><b>选择项目</b><br>从本机 Codex 列出项目。索引可能包含标题和预览，列表只展示项目名、路径、标识和会话数。</li>
+        <li><b>确认范围</b><br>勾选后确认，才会读取对应的问答、命令和补丁。工具访问默认关闭，可在设置中调整。</li>
+        <li><b>找到原提问</b><br>按 Ctrl + K 搜索，点卡片返回原对话，点「详情」留在地图。右上角可随时切换。</li>
+      </ol>
+    </section>
+    <section id="options" hidden>
+      <div class="choose"><b>允许访问的项目</b><small id="chosen"></small><button id="selectAll">全选当前列表</button><button id="selectNone">取消全选</button></div>
+      <input type="search" id="filterProjects" placeholder="搜索项目或目录" aria-label="搜索项目或目录">
+      <div id="catalog"></div>
+      <p>只读取勾选项目及其后续会话。同名项目按标识分别授权，取消勾选会隐藏该项目的收藏和备注。</p>
+      <label class="setting">前台自动同步<select id="interval"><option value="0">仅手动刷新</option><option value="15">每 15 秒</option><option value="30">每 30 秒</option><option value="60">每 60 秒</option></select></label>
+      <label class="setting">Codex 工具访问<select id="mcp"><option value="off">关闭 · 仅本机地图</option><option value="read">仅查询</option><option value="navigate">查询和定位</option></select></label>
+      <p id="accessInfo"></p>
+      <div class="setting">本地数据<button id="revoke" class="danger">撤销全部授权</button></div>
+      <p>收藏、备注、关联和布局按账号与工作区在本机明文保存。撤权或卸载后保留，重新授权可恢复。</p>
+    </section>
+    <section id="erasePanel" hidden>
+      <p id="confirmText"></p>
+      <label id="eraseLabel">输入「清除」确认此操作无法撤销<input id="eraseText" autocomplete="off"></label>
+    </section>
+    <div id="compatibility" hidden><span id="versions"></span><span id="checks"></span></div>
+    <div id="privacyMessage" role="status"></div>
+  </div>
+  <footer><button class="danger" id="erase" hidden>清除本地数据</button><button id="dismiss">取消</button><button class="primary" id="proceed" hidden>继续</button></footer>
+</dialog>
+
+<dialog id="feedback" aria-labelledby="feedbackTitle">
+  <header><strong id="feedbackTitle">反馈问题</strong><button id="feedbackClose" title="关闭" data-icon="x"></button></header>
+  <form id="feedbackForm">
+    <label>问题类型<select id="feedbackKind"><option>地图与定位</option><option>插件与权限</option><option>启动与恢复</option><option>界面显示</option><option>功能建议</option></select></label>
+    <label>现象与复现步骤<textarea id="feedbackText" maxlength="1800" required placeholder="做了什么？预期看到什么？实际发生了什么？"></textarea></label>
+    <label><input id="feedbackDevice" type="checkbox">附带软件版本、窗口尺寸和缩放比例</label>
+    <p id="feedbackPreview"></p>
+    <p>请先移除隐私信息。报告仅保存在本机，你可以自行发给开发者。</p>
+    <footer><span id="feedbackResult" role="status"></span><button class="primary" id="feedbackSave">保存反馈文件</button></footer>
+  </form>
+</dialog>
+<dialog id="shield">正在核对账号…</dialog>
+</body></html>

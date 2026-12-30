@@ -2,7 +2,8 @@
   "mcpServers": {
     "codex-map-lite": {
       "command": "node",
-      "args": ["${PLUGIN_ROOT}/server.cjs", "serve"]
+      "cwd": ".",
+      "args": ["./server.cjs", "serve"]
     }
   }
 }

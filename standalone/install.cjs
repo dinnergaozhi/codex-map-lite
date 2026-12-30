@@ -160,7 +160,7 @@ function uninstall(){
     fail('版本不一致，请使用已安装版本的卸载入口。')
   const paths=[...files().keys()]
   // Legacy copies of the same bundled runtime can remain after a 0.9.1 upgrade.
-  for(const v of Array.from({length:9},(_,i)=>'0.9.'+(i+1)))if(exists(join(own,'windows',v))){
+  for(const v of [...Array.from({length:9},(_,i)=>'0.9.'+(i+1)),'1.0.0'])if(exists(join(own,'windows',v))){
     for(const f of ['MapSwitch.exe','WebView2Loader.dll','Microsoft.Web.WebView2.WinForms.dll','Microsoft.Web.WebView2.Core.dll','LICENSE.txt','NOTICE.txt'])
       if(!paths.includes('plugins/'+name+'/windows/'+v+'/'+f))paths.push('plugins/'+name+'/windows/'+v+'/'+f)
   }

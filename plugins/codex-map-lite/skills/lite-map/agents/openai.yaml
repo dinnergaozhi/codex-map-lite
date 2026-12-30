@@ -1,0 +1,6 @@
+interface:
+  display_name: "Codex Map Lite"
+  short_description: "在 Codex 窗口切换整页地图，检索并打开历史问答"
+  default_prompt: "使用 $lite-map 打开当前已授权项目的会话地图。"
+policy:
+  allow_implicit_invocation: true

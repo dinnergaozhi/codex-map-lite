@@ -32,6 +32,8 @@ async function test(){
   assert(!valid('atlas_turn',{session:'a',id:'b',path:'private'}))
   assert(!valid('atlas_search',{query:'abc',limit:31}))
   assert(!valid('atlas_grant',{}))
+  assert(valid('atlas_setup',{}))
+  assert(!valid('atlas_setup',{projects:['x'],mcp:'navigate'}))
   let revoked=false,ready
   const data=live?reader():{read:async()=>sample(),verify:async()=>{}}
   const {sessions}=await data.read()

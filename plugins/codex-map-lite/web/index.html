@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex Map Lite</title><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/map.css">
+<script defer src="/markdown.js"></script><script defer src="/graph.js"></script><script defer src="/map.js"></script>
+</head><body>
+<aside><header><img src="/icon.svg" alt="">Codex Map <small>Lite</small></header>
+<label id="search"><span data-icon="search"></span><input type="search" placeholder="搜索提问和回答" aria-label="搜索提问和回答"><kbd>Ctrl K</kbd></label>
+<h2 id="project"></h2><div id="list"></div>
+<footer><i></i><span id="state">正在核验</span><span>v1.1.0</span></footer></aside>
+<main><nav>
+<button id="menu" data-icon="menu" title="显示或隐藏会话"></button>
+<strong>会话地图</strong><span id="totals"></span>
+<div class="tools">
+<button id="refresh" data-icon="refresh" title="重新读取会话"></button>
+<button id="locate" data-icon="locate" title="定位选中轮次"></button>
+<button id="minus" data-icon="minus" title="缩小"></button>
+<button id="zoom" title="恢复原始大小">100%</button>
+<button id="plus" data-icon="plus" title="放大"></button>
+</div></nav>
+<div id="workspace"><section id="viewport" tabindex="0" aria-label="地图画布">
+<div id="world"></div></section>
+<article hidden><div class="bar"><b id="counter"></b><button id="prev" data-icon="left" title="上一轮"></button><button id="next" data-icon="right" title="下一轮"></button><button id="close" data-icon="close" title="关闭详情"></button></div>
+<div id="reader"></div></article></div></main>
+<div id="cover" role="status">正在加载本机会话…</div>
+</body></html>

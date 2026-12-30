@@ -1,6 +1,6 @@
 # Codex Map Lite
 
-Windows 上的 Codex 会话地图 · **v1.0.0 预发布** · [English](README_EN.md)
+Windows 上的 Codex 会话地图 · **v1.1.0 预发布** · [English](README_EN.md)
 
 在多个项目里找回某一轮问答。按 **Ctrl + K** 搜索，先在右栏核对上下文，再点卡片回到原对话。也可以用时间线回顾过程，把两轮回答放在一起比较。
 
@@ -8,9 +8,24 @@ Windows 上的 Codex 会话地图 · **v1.0.0 预发布** · [English](README_EN
 
 [地图](docs/screenshots/map.png) · [搜索](docs/screenshots/search.png) · [定位](docs/screenshots/result.png) · [时间线](docs/screenshots/timeline.png) · [对比](docs/screenshots/compare.png)　以上均为模拟会话。
 
-[**下载 Windows x64 安装包**](https://github.com/dinnergaozhi/codex-map-lite/releases/download/v1.0.0/codex-map-lite-1.0.0.zip) · [发布说明与 SHA-256](https://github.com/dinnergaozhi/codex-map-lite/releases/tag/v1.0.0)
+## 方式一 · 在 Codex 插件市场安装
 
-## 三步开始
+适用于 Windows 10/11 x64。需要已登录的 Codex 桌面应用、支持插件的 Codex CLI、Git、Node.js x64 22.13+（建议 24 LTS）和 WebView2。两种安装方式任选一种。已装 ZIP 版的用户建议继续用 ZIP 升级，以保留授权。
+
+1. 在 PowerShell 添加本项目的 GitHub 插件市场。
+
+   ```powershell
+   codex plugin marketplace add dinnergaozhi/codex-map-lite
+   ```
+
+2. 完全退出并重开 Codex，在「插件」中选择 **Codex Map GitHub**，找到 **Codex Map Lite** 并安装。也可执行 `codex plugin add codex-map-lite@codex-map-github`。
+3. 新建对话，输入 **用 $lite-map 初始化会话地图**。在本机窗口点「查看项目列表」，勾选项目并授权。默认关闭工具读取。需要通过对话搜索和定位时，选择「查询和定位」并新建对话。
+
+这是项目自建市场，需先添加来源。无需下载 ZIP 或运行安装器。市场版包含未签名的 Windows 地图程序。请仅添加你信任的来源。
+
+## 方式二 · ZIP 安装或升级
+
+[**下载 Windows x64 安装包**](https://github.com/dinnergaozhi/codex-map-lite/releases/download/v1.1.0/codex-map-lite-1.1.0.zip) · [发布说明与 SHA-256](https://github.com/dinnergaozhi/codex-map-lite/releases/tag/v1.1.0)
 
 1. 准备 Windows 10/11 x64、已登录 ChatGPT 账号的 Codex 桌面客户端、可用的 Codex CLI、Node.js x64 22.13+（建议 24 LTS）和 Edge WebView2 Runtime。
 2. 下载上方安装包，确认 SHA-256 与发布页一致后完整解压。保存工作，双击 **安装插件.exe**。程序尚未签名，若 Windows 提示“已保护你的电脑”且仅提示应用未被识别，可点击 **更多信息 → 仍要运行**。若提示发现病毒或恶意软件，请停止安装。

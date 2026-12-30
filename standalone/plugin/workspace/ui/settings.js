@@ -102,6 +102,8 @@ function welcome(){
     displayStep('damaged','本地整理数据无法读取')
     $('privacyMessage').textContent='已停止读取会话。请先备份 CodexMapLite 下的 accounts 目录，再清除损坏的数据。'
   }else displayStep('welcome',account.retained?'项目授权已撤销':'选择要查看的项目','查看项目列表')
+  // The native host also waits for a display acknowledgement on first use.
+  document.documentElement.dataset.ready='true'
 }
 $('dismiss').onclick=()=>{
   if(working)return

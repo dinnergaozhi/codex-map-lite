@@ -1,0 +1,121 @@
+/* Shared surfaces, selection colors and density across the map and readers. */
+:root{
+  --blue:#235fd8;--tint:#e8f0ff;--line:#dce3ed;--muted:#61728b;
+  --ink:#172a46;--surface:#f5f8fc;--elevated:0 3px 10px #1c386410,0 1px 2px #1c386409;
+  font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:var(--ink)
+}
+button,input,select,textarea{accent-color:var(--blue)}
+button{color:#42546c}
+button:disabled{opacity:.5}
+button.primary,#notebook button.primary,#actions .branch,.draft footer .send{background:var(--blue);border-color:var(--blue);color:#fff}
+button.primary:hover,#notebook button.primary:hover,#actions .branch:hover{background:#174cb9}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#side{background:#fafbfd}
+#side header{height:64px}
+#side strong{font-size:19px;white-space:nowrap;letter-spacing:-.55px}
+#side label,.label,#settings small,#side nav small{color:var(--muted)}
+#side label,.label{font-weight:600}
+#search,.picker{box-shadow:0 1px 3px #19294408;border-radius:9px}
+#search{font-size:14px;color:var(--ink)}
+#search span,.picker span{color:var(--blue)}
+#bookmarks{margin-top:7px}
+#bookmarks #starCount,nav small{font-variant-numeric:tabular-nums;font-size:12px}
+nav button{height:37px;font-size:13px;border-radius:8px}
+nav button i{width:7px;height:7px;background:#bcc9d9}
+nav button.current{background:var(--tint);color:#164faf}
+nav .current i{background:var(--blue);box-shadow:0 0 0 3px #d6e5ff}
+#side .current small{color:var(--blue)}
+#side .child svg{color:#8463c4}
+#top{height:60px}
+.tabs .current{font-weight:650}
+#controls>button{border-color:transparent}
+#controls>button:hover{border-color:var(--line);background:var(--surface)}
+.segment{border:0;background:#eff3f8;border-radius:10px;padding:4px}
+.segment button{border-radius:7px}
+.segment .current{background:#fff;color:#164fae;font-weight:600;box-shadow:0 1px 4px #263c5e22}
+#viewport{background-color:#f1f5fa;background-image:radial-gradient(#d3ddea .9px,transparent 1px);background-size:20px 20px;overflow:clip}
+#viewport.moving{user-select:none}
+#tools,#jump,#navigator,#context{box-shadow:var(--elevated);border-color:#d9e1eb;border-radius:11px}
+#mapInfo{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:5px 23px 0 8px;font-size:11px;height:22px;color:var(--muted);line-height:17px}
+#edges{stroke:#a5b7d0;stroke-width:2}
+.card{border-radius:14px;box-shadow:var(--elevated);border-color:#d6dfec}
+.card:hover{border-color:#98afd0;box-shadow:0 5px 16px #27395318}
+.card.picked{border-color:#3776e8;box-shadow:0 0 0 1px #3776e8,0 6px 20px #1c52ae18}
+.grip{opacity:0}
+.card:hover .grip,.card:focus-visible .grip{opacity:1}
+.card .meta{padding:14px 16px 0;font-size:12px;white-space:nowrap;color:var(--muted);line-height:18px}
+.card .meta .threadLabel{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.threadLabel:before{content:'·';margin-right:6px}
+.card.picked .meta{color:#2058bb}
+.card .meta time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px}
+.card:not(.draft) .title{padding:8px 16px 10px;font-size:15px;line-height:1.5;color:var(--ink)}
+.card .title i{width:7px;height:7px}
+.card .preview{padding:0 6px;margin-bottom:8px}
+.preview .md{color:#445670}
+.card .metrics{margin:0 16px 9px;min-height:20px}
+.card .metrics span:first-child{background:#f2f5f9;padding:2px 6px;border-radius:5px}
+.card .metrics .ok:first-child{background:#e6f6f1;color:#09684f}
+.metrics .quota,.card .metrics .quota:first-child,.md .quotaNote{background:#fff4dc;color:#865009}
+.md .quotaNote{padding:8px 12px;border-radius:7px;font-size:13px}
+.card footer{padding:0 10px;height:40px}
+.card footer button,.card .fold,.card>.branch{color:#536986}
+.card .fold,.card>.branch{border-color:#b8c7dd;box-shadow:0 1px 4px #19385b0d}
+#viewport[data-level=summary] .meta{line-height:1.35}
+#viewport[data-level=summary] .threadLabel{display:none}
+#viewport[data-level=summary] .metrics{min-height:34px;margin:0 10px 10px}
+#viewport[data-level=summary] .card .title i{display:none}
+#detail{flex:none}
+#detail header{height:66px;gap:3px;padding:0 12px 0 20px}
+.detailInfo{min-width:0;flex:1}
+.detailInfo>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#detail .detailInfo b{font-size:12px;color:var(--muted);margin-top:3px}
+#detailTabs{padding:7px 12px}
+#detailTabs .current{color:var(--blue)}
+#detailTabs .current small{color:inherit}
+#paper{padding:20px 22px 64px}
+#paper>.question{padding:13px 16px;border-radius:12px;background:#eef4ff;color:#17396b;font-weight:550}
+#paper>.row{border:none;margin:18px 0 13px;padding:0;font-size:13px}
+#paper>.row:before{content:'';width:8px;height:8px;background:#0b9479;border-radius:50%;margin-right:9px}
+#actions{padding:0 12px;gap:4px;min-height:60px}
+#timeline,#peek,#shield,#shield::backdrop{background:var(--surface)}
+#peek p{font-size:14px;line-height:1.65}
+#peek .matched{background:white;padding:12px 15px;border-radius:10px;border:1px solid #cee0ff;color:var(--ink)}
+#peek h3{margin-bottom:18px}
+#finder .result{margin-bottom:3px}
+#finder .result strong{font-weight:600}
+#finder .result span{line-height:1.6;color:#425772}
+#finder #hits{padding:0 6px}
+#query:focus-visible{outline:0}
+#finder header:focus-within{box-shadow:inset 0 -2px var(--blue)}
+#finder #results{padding-top:9px}
+mark{background:#ffe69b}
+dialog{border-color:var(--line);box-shadow:0 20px 80px #0c264e24}
+dialog::backdrop{background:#142c4f45}
+#status{max-width:min(540px,72vw);pointer-events:none;overflow-wrap:anywhere}
+@media(max-width:1150px){
+  #detail header{padding:0 8px 0 14px}
+  #actions{gap:0;padding:0 6px}
+  #actions button{padding:0 5px}
+  #top{gap:4px}
+}
+@media(max-width:970px){
+  #side strong{font-size:16px}
+  #side header{gap:7px}
+  #side header img{width:26px;height:26px}
+  #detail header button{width:27px}
+  #detailTabs{gap:0;padding:6px}
+  #paper{padding:16px 14px 50px}
+  #finder .filters,#finder footer{padding:7px 14px}
+}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}}
+@keyframes enterPanel{from{opacity:.3;transform:translateX(10px)}}
+@keyframes reveal{from{opacity:0}}
+@keyframes pulse{from{transform:scale(.7);opacity:.3}}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]:not(#shield),#context:not([hidden]){animation:appear .15s ease-out}
+  #detail:not([hidden]){animation:enterPanel .17s ease-out}
+  #timeline:not([hidden]),#navigator:not([hidden]),#status:not([hidden]){animation:reveal .14s ease-out}
+  .card.picked .title i,button.star[aria-pressed=true] svg{animation:pulse .19s ease-out}
+  .grip{transition:opacity .12s}
+  button:not(:disabled):active{transform:scale(.97)}
+}
