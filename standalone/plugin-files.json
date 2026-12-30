@@ -1,0 +1,21 @@
+[
+  ".codex-plugin/plugin.json",
+  ".mcp.json",
+  "core/activity.js",
+  "data.cjs",
+  "package.json",
+  "permissions.cjs",
+  "server.cjs",
+  "skills/lite-map/SKILL.md",
+  "skills/lite-map/agents/openai.yaml",
+  "switch.cjs",
+  "view.cjs",
+  "web/index.html",
+  "web/map.css",
+  "web/map.js",
+  "workspace/page.cjs",
+  "workspace/profile.cjs",
+  "workspace/ui/bridge.js",
+  "workspace/ui/settings.js",
+  "workspace/ui/workspace.css"
+]

@@ -1,0 +1,31 @@
+<dialog id="privacy" aria-labelledby="privacyTitle">
+  <header><img class="logo" src="icon.svg" alt=""><strong>Codex Map Lite</strong><small id="accountLabel"></small><button id="feedbackOpen" hidden></button></header>
+  <div id="privacyBody">
+    <h2 id="privacyTitle">正在确认本机账号…</h2>
+    <section id="welcome" hidden>
+      <ol class="guide">
+        <li><b>选择项目</b><br>从本机 Codex 列出项目。索引可能包含标题和预览，列表只展示项目名、路径、标识和会话数。</li>
+        <li><b>确认范围</b><br>勾选后确认，才会读取对应的问答、命令和补丁。工具访问默认关闭，可在设置中调整。</li>
+        <li><b>找到原提问</b><br>按 Ctrl + K 搜索，点卡片返回原对话，点「详情」留在地图。右上角可随时切换。</li>
+      </ol>
+    </section>
+    <section id="options" hidden>
+      <div class="choose"><b>允许访问的项目</b><small id="chosen"></small><button id="selectAll">全选当前列表</button><button id="selectNone">取消全选</button></div>
+      <input type="search" id="filterProjects" placeholder="搜索项目或目录" aria-label="搜索项目或目录">
+      <div id="catalog"></div>
+      <p>只读取勾选项目及其后续会话。同名项目按标识分别授权，取消勾选会隐藏该项目的收藏和备注。</p>
+      <label class="setting">前台自动同步<select id="interval"><option value="0">仅手动刷新</option><option value="15">每 15 秒</option><option value="30">每 30 秒</option><option value="60">每 60 秒</option></select></label>
+      <label class="setting">Codex 工具访问<select id="mcp"><option value="off">关闭 · 仅本机地图</option><option value="read">仅查询</option><option value="navigate">查询和定位</option></select></label>
+      <p id="accessInfo"></p>
+      <div class="setting">本地数据<button id="revoke" class="danger">撤销全部授权</button></div>
+      <p>收藏、备注、关联和布局按账号与工作区在本机明文保存。撤权或卸载后保留，重新授权可恢复。</p>
+    </section>
+    <section id="erasePanel" hidden>
+      <p id="confirmText"></p>
+      <label id="eraseLabel">输入「清除」确认此操作无法撤销<input id="eraseText" autocomplete="off"></label>
+    </section>
+    <div id="compatibility" hidden><span id="versions"></span><span id="checks"></span></div>
+    <div id="privacyMessage" role="status"></div>
+  </div>
+  <footer><button class="danger" id="erase" hidden>清除本地数据</button><button id="dismiss">取消</button><button class="primary" id="proceed" hidden>继续</button></footer>
+</dialog>

@@ -1,0 +1,46 @@
+/* Desktop proportions are unchanged on a normal window. Keep the full toolbar
+   reachable on a narrow split-screen and leave room for the selected card. */
+@media(max-width:1050px){
+  #top{overflow-x:auto;scrollbar-width:thin}
+  #top>*{flex-shrink:0}
+  body:not(.reading) #detail{width:clamp(280px,100vw - var(--side) - 340px,348px)}
+}
+@media(max-width:840px){
+  :root{--side:184px}
+  #side{padding-inline:8px}
+  #side header{gap:5px}
+  #side strong{font-size:15px}
+  #side .logo{width:23px;height:23px}
+  #search kbd{display:none}
+  #side #mapVersion{font-size:10px}
+}
+@media(max-width:720px){
+  body:not(.reading) #detail{position:absolute;right:0;top:60px;bottom:0;z-index:6;max-width:92vw;box-shadow:-6px 0 18px #19233812}
+}
+
+#actions .detail,#actions .branch,#antActions .action-detail,#antActions .action-branch,
+#context hr,#context hr~button,#stage,#feedbackOpen {display:none!important}
+
+#privacy{padding:0;border-radius:16px;max-width:96vw;width:min(652px,94vw)}
+#privacy header,#privacy footer{display:flex;align-items:center}
+#privacy header{border-bottom:1px solid var(--line)}
+#privacy #catalog{max-height:clamp(124px,25vh,248px);border:1px solid var(--line);border-radius:10px;padding:4px;scrollbar-width:thin}
+#privacy #catalog label[hidden],#privacy [hidden]{display:none!important}
+#privacy #catalog label{line-height:1.55}
+#privacy .setting select{font-weight:400;font-size:13px}
+#privacy .primary{background:#1668dc;color:white;border-radius:8px}
+#privacy button:disabled{opacity:.48;cursor:default}
+#privacy #dismiss{border:1px solid var(--line);border-radius:8px}
+#privacy #eraseLabel{display:block;margin-top:14px;font-size:14px}
+#privacy #erasePanel{padding-top:4px}
+#privacy #accountLabel{max-width:58%}
+#privacy #erase{padding-inline:4px}
+#privacy #privacyBody{scrollbar-width:thin}
+#privacy #catalog label>div{overflow-wrap:anywhere}
+html[data-saved=pending] #memo{border-color:#96b8ed}
+html[data-saved=error] #memo{border-color:#ca3627}
+#threads{overflow-anchor:none}
+#threads button[data-row]{height:38px;margin:1px 0;display:flex}
+#privacy .guide{padding-left:24px;line-height:1.7;font-size:14px}
+#privacy .guide li{padding:4px 0 10px 4px}
+#privacy .guide li::marker{color:#1668dc;font-weight:700}

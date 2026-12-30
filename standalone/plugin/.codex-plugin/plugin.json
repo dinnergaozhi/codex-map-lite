@@ -1,0 +1,12 @@
+{
+  "name": "codex-map-lite",
+  "version": "1.0.0",
+  "description": "在本机搜索已授权的 Codex 问答，在 Codex 窗口切换整页地图或在浏览器查看。无需启动 Codex Map 桌面版。",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Codex Map Lite",
+    "shortDescription": "在 Codex 右上角切换会话地图，按关键词定位历史轮次",
+    "defaultPrompt": ["打开 Lite 会话地图", "在 Lite 地图搜索启动性能并打开匹配的一轮"]
+  }
+}
