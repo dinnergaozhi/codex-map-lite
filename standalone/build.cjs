@@ -25,7 +25,9 @@ function build(){
     fs.mkdirSync(path.dirname(target),{recursive:true})
     fs.copyFileSync(path.join(source,file),target)
   }
-  for(const file of ['LICENSE','THIRD_PARTY.md'])fs.copyFileSync(path.join(root,file),path.join(out,file))
+  for(const file of ['LICENSE','THIRD_PARTY.md']){
+    for(const dir of [out,dest])fs.copyFileSync(path.join(root,file),path.join(dir,file))
+  }
   function copy(from,to){
     fs.copyFileSync(path.join(root,from),path.join(dest,to))
   }

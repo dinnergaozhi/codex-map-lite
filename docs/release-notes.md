@@ -1,8 +1,6 @@
-# Codex Map Lite v1.1.1 · 预发布说明
+# Codex Map Lite v1.1.2 · 预发布说明
 
-单击卡片即可在地图右侧查看详情，浏览时不会自动切回 Codex。想回到原文时，点击卡片右下角的 **前往 Codex ↗**，即可定位到原对话中的对应轮次。
-
-收藏、备注、复制和拖动仍在地图内完成。浏览器只读页不显示原生跳转按钮。
+补充 [liangmianya/dsh-synapse](https://github.com/liangmianya/dsh-synapse) 的 MIT 许可和来源说明。市场版和 ZIP 版安装后均保留 LICENSE 和 THIRD_PARTY.md。本次更新不改变地图功能。
 
 ## 方式一 · 在 Codex 插件市场安装
 
@@ -21,9 +19,9 @@
 
 ## 方式二 · ZIP 安装或升级
 
-需要 Windows 10/11 x64、已登录的 Codex、Codex CLI、Node x64 22.13+ 和 WebView2。下载 **codex-map-lite-1.1.1.zip**，核对摘要，完整解压，双击「安装插件.exe」并选择项目。保留安装目录用于诊断与卸载。
+需要 Windows 10/11 x64、已登录的 Codex、Codex CLI、Node x64 22.13+ 和 WebView2。下载 **codex-map-lite-1.1.2.zip**，核对摘要，完整解压，双击「安装插件.exe」并选择项目。保留安装目录用于诊断与卸载。
 
-SHA-256 `5c0ad0df2f581b429e089223805f0afaf5e13fe4b116d2a56cb17295210d5ab4`
+SHA-256 `71b3e18fcf10234c99e76b1294a0781dbff2cc4e62cb7436f1ce76f6018eda06`
 
 更新清单已签名，Windows EXE 尚无代码签名。v0.9.9 可手动覆盖升级或使用本地签名更新源。开发包需手动安装。旧版升级前保存编辑。
 

@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-[assembly:System.Reflection.AssemblyVersion("1.1.1.0")]
+[assembly:System.Reflection.AssemblyVersion("1.1.2.0")]
 [assembly:System.Reflection.AssemblyProduct("Codex Map Lite")]
 sealed class Setup : Form {
     static readonly string packageVersion=typeof(Setup).Assembly.GetName().Version.ToString(3);

@@ -24,7 +24,7 @@ for(const [rel,hash] of Object.entries(hashes)){
   assert.equal(createHash('sha256').update(bytes).digest('hex'),hash,rel)
   publish(rel,bytes)
 }
-for(const file of ['LICENSE','THIRD_PARTY.md'])publish(prefix+file,fs.readFileSync(path.join(out,file)))
+for(const file of ['LICENSE','THIRD_PARTY.md'])assert(expected.has(prefix+file),'Missing notice: '+file)
 for(const entry of fs.readdirSync(path.join(root,prefix),{recursive:true,withFileTypes:true})){
   if(entry.isDirectory())continue
   const rel=path.relative(root,path.join(entry.parentPath,entry.name)).split(path.sep).join('/')

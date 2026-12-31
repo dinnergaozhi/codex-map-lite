@@ -1,6 +1,6 @@
 {
   "name": "codex-map-lite",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "在本机搜索已授权的 Codex 问答，在 Codex 窗口切换整页地图或在浏览器查看。无需启动 Codex Map 桌面版。",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
