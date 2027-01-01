@@ -1,6 +1,6 @@
 # Codex Map Lite
 
-Windows 上的 Codex 会话地图 · **v1.1.2 预发布** · [English](README_EN.md)
+Windows 上的 Codex 会话地图 · **v1.1.3 预发布** · [English](README_EN.md)
 
 在多个项目里找回某一轮问答。按 **Ctrl + K** 搜索，先在右栏核对上下文，再点卡片底部的「前往 Codex」回到原对话。也可以用时间线回顾过程，把两轮回答放在一起比较。
 
@@ -25,7 +25,7 @@ Windows 上的 Codex 会话地图 · **v1.1.2 预发布** · [English](README_EN
 
 ## 方式二 · ZIP 安装或升级
 
-[**下载 Windows x64 安装包**](https://github.com/dinnergaozhi/codex-map-lite/releases/download/v1.1.2/codex-map-lite-1.1.2.zip) · [发布说明与 SHA-256](https://github.com/dinnergaozhi/codex-map-lite/releases/tag/v1.1.2)
+[**下载 Windows x64 安装包**](https://github.com/dinnergaozhi/codex-map-lite/releases/download/v1.1.3/codex-map-lite-1.1.3.zip) · [发布说明与 SHA-256](https://github.com/dinnergaozhi/codex-map-lite/releases/tag/v1.1.3)
 
 1. 准备 Windows 10/11 x64、已登录 ChatGPT 账号的 Codex 桌面客户端、可用的 Codex CLI、Node.js x64 22.13+（建议 24 LTS）和 Edge WebView2 Runtime。
 2. 下载上方安装包，确认 SHA-256 与发布页一致后完整解压。保存工作，双击 **安装插件.exe**。程序尚未签名，若 Windows 提示“已保护你的电脑”且仅提示应用未被识别，可点击 **更多信息 → 仍要运行**。若提示发现病毒或恶意软件，请停止安装。

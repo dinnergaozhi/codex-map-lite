@@ -4,6 +4,44 @@ const {openMap}=require('../standalone/plugin/switch.cjs')
 
 const source={verify:async()=>({mcp:'navigate'})}
 const unexpected=()=>assert.fail('unexpected launch')
+test('surviving MCP takes over after two transient native owners disappear',()=>{
+  const {watchOwner}=require('../standalone/plugin/switch.cjs')
+  const queue=[],live=new Set([11,22])
+  let owner={pid:11},calls=0
+  watchOwner(()=>calls++,()=>owner,pid=>live.has(pid),fn=>queue.push(fn))
+  queue.shift()()
+  live.delete(11)
+  owner={pid:22}
+  queue.shift()()
+  assert.equal(calls,0)
+  live.clear()
+  queue.shift()()
+  assert.equal(calls,1)
+  assert.equal(queue.length,0)
+})
+test('a stopped owner suppresses takeover, absent owner permits recovery',()=>{
+  const {watchOwner}=require('../standalone/plugin/switch.cjs')
+  let calls=0
+  for(const owner of [{pid:11,stopped:true},null]){
+    watchOwner(()=>calls++,()=>owner,()=>false,fn=>fn())
+    assert.equal(calls,owner?0:1)
+  }
+})
+test('switch retries slow workspace startup and loss of an attached window',()=>{
+  const {retryDelay}=require('../standalone/plugin/switch.cjs')
+  const auto={mode:'--auto',code:3}
+  assert.equal(retryDelay(auto),500)
+  assert.equal(retryDelay({...auto,code:1}),500)
+  assert.equal(retryDelay({...auto,code:0,ready:true}),500)
+  assert.equal(retryDelay({...auto,code:7,ready:true}),500)
+  assert.equal(retryDelay({...auto,misses:5}),16000)
+  assert.equal(retryDelay({...auto,misses:6}),null)
+  assert.equal(retryDelay({...auto,misses:5,ready:true,code:7}),500)
+  for(const change of [{code:0},{mode:'--check'},{mode:'--show'},
+    {ready:true,stopped:true},{code:2},{code:1,failures:2}]){
+    assert.equal(retryDelay({...auto,...change}),null)
+  }
+})
 test('first use opens only the native chooser and cannot grant or query',async()=>{
   const {setup}=require('../standalone/plugin/switch.cjs')
   const first={needsSetup:async()=>true,read:unexpected,verify:unexpected}

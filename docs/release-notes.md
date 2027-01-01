@@ -1,6 +1,8 @@
-# Codex Map Lite v1.1.2 · 预发布说明
+# Codex Map Lite v1.1.3 · 预发布说明
 
-补充 [liangmianya/dsh-synapse](https://github.com/liangmianya/dsh-synapse) 的 MIT 许可和来源说明。市场版和 ZIP 版安装后均保留 LICENSE 和 THIRD_PARTY.md。本次更新不改变地图功能。
+修复 Codex 冷启动时右上角地图切换框闪现后消失的问题。临时插件服务退出后，常驻服务会自动接管。工作区加载较慢或窗口重建时，地图会限次重试。主动退出切换框或授权失效后不会自动重开。
+
+市场版与 ZIP 版均包含此修复。请沿用原安装渠道升级，升级后完全退出并重新打开 Codex。
 
 ## 方式一 · 在 Codex 插件市场安装
 
@@ -19,9 +21,9 @@
 
 ## 方式二 · ZIP 安装或升级
 
-需要 Windows 10/11 x64、已登录的 Codex、Codex CLI、Node x64 22.13+ 和 WebView2。下载 **codex-map-lite-1.1.2.zip**，核对摘要，完整解压，双击「安装插件.exe」并选择项目。保留安装目录用于诊断与卸载。
+需要 Windows 10/11 x64、已登录的 Codex、Codex CLI、Node x64 22.13+ 和 WebView2。下载 **codex-map-lite-1.1.3.zip**，核对摘要，完整解压，双击「安装插件.exe」并选择项目。保留安装目录用于诊断与卸载。
 
-SHA-256 `71b3e18fcf10234c99e76b1294a0781dbff2cc4e62cb7436f1ce76f6018eda06`
+SHA-256 `c54474b49d3d44fc904c1b7eb9a3473a3dad2c79f11d0ddbad9acc8740c1d595`
 
 更新清单已签名，Windows EXE 尚无代码签名。v0.9.9 可手动覆盖升级或使用本地签名更新源。开发包需手动安装。旧版升级前保存编辑。
 

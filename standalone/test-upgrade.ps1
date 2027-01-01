@@ -1,5 +1,5 @@
 # End-to-end smoke test against the real ZIP with an empty, private Codex profile.
-param([switch]$Rehearsal,[ValidateSet('0.9.9','1.0.0','1.1.0','1.1.1')][string]$From='0.9.9')
+param([switch]$Rehearsal,[ValidateSet('0.9.9','1.0.0','1.1.0','1.1.1','1.1.2')][string]$From='0.9.9')
 $ErrorActionPreference='Stop'
 $project=Split-Path -LiteralPath $PSScriptRoot
 $qa=Join-Path $project ('.test-output\setup-'+[guid]::NewGuid().ToString('N').Substring(0,8))
@@ -58,7 +58,7 @@ foreach($f in $grant,$note){[void][IO.Directory]::CreateDirectory((Split-Path $f
 @{view=@{notes=@{key='private fixture'}}}|ConvertTo-Json -Depth 5|Set-Content $note
 $old=@((Get-FileHash $grant,$note).Hash)
 $check=node install.cjs check-update | ConvertFrom-Json
-if(!$check.available -or $check.version -ne '1.1.2'){throw 'feed failed'}
+if(!$check.available -or $check.version -ne '1.1.3'){throw 'feed failed'}
 $instance=Start-Process -WindowStyle Hidden -FilePath (Join-Path $pkg '环境检测.exe') -WorkingDirectory $pkg -PassThru
 try{
   foreach($button in '检查更新','一键升级','打开会话地图'){
@@ -66,7 +66,7 @@ try{
     for($i=0;$i -lt 220;$i++){
       Start-Sleep -Milliseconds 200
       if($button -eq '打开会话地图'){
-        if(Test-Path "$base\marketplace\plugins\codex-map-lite\windows\1.1.2\MapSwitch.exe"){
+        if(Test-Path "$base\marketplace\plugins\codex-map-lite\windows\1.1.3\MapSwitch.exe"){
           if([SetupButton]::Click($instance.Id,'关闭')){$ok=$true;break}
         }
       }elseif([SetupButton]::Click($instance.Id,$button)){$ok=$true;break}
@@ -76,10 +76,10 @@ try{
   if(!$instance.WaitForExit(4000) -or $instance.ExitCode -ne 0){throw 'Upgrade failed'}
 }finally{if(!$instance.HasExited){[void]$instance.CloseMainWindow()}}
 if(Compare-Object $old @((Get-FileHash $grant,$note).Hash)){throw 'Local profile changed'}
-$dir=Get-ChildItem "$base\updates\release-*\codex-map-lite-1.1.2" -Directory | Select-Object -First 1
+$dir=Get-ChildItem "$base\updates\release-*\codex-map-lite-1.1.3" -Directory | Select-Object -First 1
 Set-Location $dir.FullName
 $report=node install.cjs diagnose | ConvertFrom-Json
-if(!$report.intact -or $report.installed -ne '1.1.2'){throw 'post-install diagnosis failed'}
+if(!$report.intact -or $report.installed -ne '1.1.3'){throw 'post-install diagnosis failed'}
 if(($report | ConvertTo-Json) -match 'private fixture|[a-f0-9]{64}|:\\\\'){throw 'Sensitive data in report'}
 $report | ConvertTo-Json | Set-Content "$qa\report.json"
-"PASS $From to 1.1.2 GUI upgrade, authorization and notes preserved, diagnostics $qa"
+"PASS $From to 1.1.3 GUI upgrade, authorization and notes preserved, diagnostics $qa"
